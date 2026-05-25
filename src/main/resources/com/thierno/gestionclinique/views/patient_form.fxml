@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thierno.gestionclinique.controller.PatientFormController"
+      spacing="16" prefWidth="500" styleClass="form-card">
+    <padding><Insets top="24" bottom="24" left="24" right="24"/></padding>
+
+    <Label fx:id="formTitle" text="Nouveau Patient" styleClass="page-title"/>
+
+    <GridPane hgap="16" vgap="12">
+        <!-- Nom -->
+        <Label text="Nom *" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+        <TextField fx:id="nomField" promptText="Nom" styleClass="input-field"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+
+        <!-- Prénom -->
+        <Label text="Prénom *" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+        <TextField fx:id="prenomField" promptText="Prénom" styleClass="input-field"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <!-- Date naissance -->
+        <Label text="Date naissance *" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+        <DatePicker fx:id="dateNaissancePicker"
+                    GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity"/>
+
+        <!-- Sexe -->
+        <Label text="Sexe *" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+        <ComboBox fx:id="sexeCombo" maxWidth="Infinity" styleClass="combo-box"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <!-- Téléphone -->
+        <Label text="Téléphone *" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+        <TextField fx:id="telephoneField" promptText="77 000 00 00" styleClass="input-field"
+                   GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <!-- Adresse -->
+        <Label text="Adresse *" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="field-label"/>
+        <TextField fx:id="adresseField" promptText="Adresse" styleClass="input-field"
+                   GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <!-- Groupe sanguin -->
+        <Label text="Groupe sanguin" GridPane.columnIndex="0" GridPane.rowIndex="6" styleClass="field-label"/>
+        <ComboBox fx:id="groupeSanguinCombo" maxWidth="Infinity" styleClass="combo-box"
+                  GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <!-- Antécédents -->
+        <Label text="Antécédents" GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="field-label"/>
+        <TextArea fx:id="antecedentsArea" promptText="Antécédents médicaux..."
+                  prefRowCount="3" styleClass="text-area"
+                  GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+    </GridPane>
+
+    <!-- Message erreur -->
+    <Label fx:id="errorLabel" text="" styleClass="error-label" wrapText="true"/>
+
+    <!-- Boutons -->
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler"    onAction="#handleAnnuler"  styleClass="btn-secondary"/>
+        <Button text="Enregistrer" onAction="#handleSauvegarder" styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>

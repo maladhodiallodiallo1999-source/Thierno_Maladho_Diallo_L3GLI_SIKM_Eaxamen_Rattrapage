@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thierno.gestionclinique.controller.PatientController"
+      spacing="16" styleClass="page-content">
+    <padding><Insets top="24" bottom="24" left="24" right="24"/></padding>
+
+    <!-- En-tête -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="👤 Gestion des Patients" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="🔍  Rechercher un patient..."
+                   prefWidth="260" styleClass="input-field"
+                   onKeyReleased="#handleSearch"/>
+        <Button text="+ Nouveau patient" onAction="#handleAjouter"
+                styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Tableau -->
+    <TableView fx:id="patientsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNom"       text="Nom"            prefWidth="130"/>
+            <TableColumn fx:id="colPrenom"    text="Prénom"         prefWidth="130"/>
+            <TableColumn fx:id="colDDN"       text="Date Naissance" prefWidth="130"/>
+            <TableColumn fx:id="colSexe"      text="Sexe"           prefWidth="90"/>
+            <TableColumn fx:id="colTel"       text="Téléphone"      prefWidth="120"/>
+            <TableColumn fx:id="colSanguin"   text="Groupe Sanguin" prefWidth="120"/>
+            <TableColumn fx:id="colActions"   text="Actions"        prefWidth="160"/>
+        </columns>
+        <placeholder><Label text="Aucun patient enregistré"/></placeholder>
+    </TableView>
+
+</VBox>
+

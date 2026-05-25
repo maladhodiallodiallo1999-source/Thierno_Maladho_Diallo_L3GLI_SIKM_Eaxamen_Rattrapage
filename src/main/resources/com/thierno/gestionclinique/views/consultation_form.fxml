@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thierno.gestionclinique.controller.ConsultationFormController"
+      spacing="16" prefWidth="520" styleClass="form-card">
+    <padding><Insets top="24" bottom="24" left="24" right="24"/></padding>
+
+    <Label text="Nouvelle Consultation" styleClass="page-title"/>
+
+    <GridPane hgap="16" vgap="12">
+        <Label text="Rendez-vous *"  GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+        <ComboBox fx:id="rdvCombo" maxWidth="Infinity" styleClass="combo-box"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Diagnostic *"   GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+        <TextArea fx:id="diagnosticArea" promptText="Diagnostic..." prefRowCount="3"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Observations"   GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+        <TextArea fx:id="observationsArea" promptText="Observations..." prefRowCount="3"
+                  GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Prescription"   GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+        <TextArea fx:id="prescriptionArea" promptText="Prescription médicale..." prefRowCount="3"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" text="" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler"     onAction="#handleAnnuler"     styleClass="btn-secondary"/>
+        <Button text="Enregistrer" onAction="#handleSauvegarder" styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>

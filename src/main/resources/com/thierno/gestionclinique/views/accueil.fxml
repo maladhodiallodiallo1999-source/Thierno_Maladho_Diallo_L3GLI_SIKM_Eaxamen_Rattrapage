@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thierno.gestionclinique.controller.AccueilController"
+      spacing="20" styleClass="page-content">
+    <padding><Insets top="30" bottom="30" left="30" right="30"/></padding>
+
+    <Label text="Tableau de bord" styleClass="page-title"/>
+
+    <!-- Cartes statistiques -->
+    <HBox spacing="20">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="👤" styleClass="stat-icon"/>
+            <Label fx:id="nbPatients" text="0" styleClass="stat-number"/>
+            <Label text="Patients" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="📅" styleClass="stat-icon"/>
+            <Label fx:id="nbRdvJour" text="0" styleClass="stat-number"/>
+            <Label text="RDV aujourd'hui" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="🩺" styleClass="stat-icon"/>
+            <Label fx:id="nbConsultations" text="0" styleClass="stat-number"/>
+            <Label text="Consultations" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="💰" styleClass="stat-icon"/>
+            <Label fx:id="nbFactures" text="0" styleClass="stat-number"/>
+            <Label text="Factures impayées" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+
+    <!-- Tableau pour afficher les rdv du jour -->
+    <Label text="Rendez-vous du jour" styleClass="section-title"/>
+    <TableView fx:id="rdvDuJourTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="rdvHeureCol"    text="Heure"    prefWidth="100"/>
+            <TableColumn fx:id="rdvPatientCol"  text="Patient"  prefWidth="200"/>
+            <TableColumn fx:id="rdvMedecinCol"  text="Médecin"  prefWidth="200"/>
+            <TableColumn fx:id="rdvMotifCol"    text="Motif"    prefWidth="200"/>
+            <TableColumn fx:id="rdvStatutCol"   text="Statut"   prefWidth="120"/>
+        </columns>
+    </TableView>
+
+</VBox>

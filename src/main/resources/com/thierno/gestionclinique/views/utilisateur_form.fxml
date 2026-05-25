@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thierno.gestionclinique.controller.UtilisateurFormController"
+      spacing="16" prefWidth="420" styleClass="form-card">
+    <padding><Insets top="24" bottom="24" left="24" right="24"/></padding>
+
+    <Label text="Nouvel Utilisateur" styleClass="page-title"/>
+
+    <GridPane hgap="16" vgap="12">
+        <Label text="Nom *"      GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+        <TextField fx:id="nomField" promptText="Nom"
+                   styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Prénom *"   GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+        <TextField fx:id="prenomField" promptText="Prénom"
+                   styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Email *"    GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+        <TextField fx:id="emailField" promptText="email@clinique.sn"
+                   styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Mot de passe *" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+        <PasswordField fx:id="passwordField" promptText="••••••••"
+                       styleClass="input-field" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Rôle *"     GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+        <ComboBox fx:id="roleCombo" maxWidth="Infinity" styleClass="combo-box"
+                  GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" text="" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler"     onAction="#handleAnnuler"     styleClass="btn-secondary"/>
+        <Button text="Enregistrer" onAction="#handleSauvegarder" styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>
+

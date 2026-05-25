@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thierno.gestionclinique.controller.RendezVousFormController"
+      spacing="16" prefWidth="480" styleClass="form-card">
+    <padding><Insets top="24" bottom="24" left="24" right="24"/></padding>
+
+    <Label fx:id="formTitle" text="Nouveau Rendez-vous" styleClass="page-title"/>
+
+    <GridPane hgap="16" vgap="12">
+        <Label text="Patient *"   GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+        <ComboBox fx:id="patientCombo" maxWidth="Infinity" styleClass="combo-box"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Médecin *"   GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+        <ComboBox fx:id="medecinCombo" maxWidth="Infinity" styleClass="combo-box"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Date *"      GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+        <DatePicker fx:id="datePicker" maxWidth="Infinity"
+                    GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Heure *"     GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+        <ComboBox fx:id="heureCombo" maxWidth="Infinity" styleClass="combo-box"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Motif *"     GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+        <TextField fx:id="motifField" promptText="Motif du rendez-vous"
+                   styleClass="input-field"
+                   GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Label fx:id="errorLabel" text="" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Annuler"     onAction="#handleAnnuler"     styleClass="btn-secondary"/>
+        <Button text="Enregistrer" onAction="#handleSauvegarder" styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>

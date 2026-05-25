@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thierno.gestionclinique.controller.RendezVousController"
+      spacing="16" styleClass="page-content">
+    <padding><Insets top="24" bottom="24" left="24" right="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="📅 Rendez-vous" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+        <Button text="📅 Aujourd'hui" onAction="#handleFiltrerAujourdhui"
+                styleClass="btn-secondary"/>
+        <Button text="Tous"           onAction="#handleTous"
+                styleClass="btn-secondary"/>
+        <Button text="+ Nouveau RDV"  onAction="#handleAjouter"
+                styleClass="btn-primary"/>
+    </HBox>
+
+    <TableView fx:id="rdvTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDate"    text="Date"     prefWidth="120"/>
+            <TableColumn fx:id="colHeure"   text="Heure"    prefWidth="80"/>
+            <TableColumn fx:id="colPatient" text="Patient"  prefWidth="180"/>
+            <TableColumn fx:id="colMedecin" text="Médecin"  prefWidth="180"/>
+            <TableColumn fx:id="colMotif"   text="Motif"    prefWidth="180"/>
+            <TableColumn fx:id="colStatut"  text="Statut"   prefWidth="110"/>
+            <TableColumn fx:id="colActions" text="Actions"  prefWidth="160"/>
+        </columns>
+        <placeholder><Label text="Aucun rendez-vous trouvé"/></placeholder>
+    </TableView>
+
+</VBox>

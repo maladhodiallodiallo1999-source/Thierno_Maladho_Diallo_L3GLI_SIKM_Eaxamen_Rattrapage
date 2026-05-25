@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.thierno.gestionclinique.controller.FacturationController"
+      spacing="16" styleClass="page-content">
+    <padding><Insets top="24" bottom="24" left="24" right="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="💰 Facturation" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+        <Button text="Toutes"      onAction="#handleTous"        styleClass="btn-secondary"/>
+        <Button text="Non payées"  onAction="#handleNonPayees"   styleClass="btn-secondary"/>
+        <Button text="+ Nouvelle facture" onAction="#handleAjouter" styleClass="btn-primary"/>
+    </HBox>
+
+    <TableView fx:id="factureTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDate"    text="Date"      prefWidth="130"/>
+            <TableColumn fx:id="colPatient" text="Patient"   prefWidth="160"/>
+            <TableColumn fx:id="colMontant" text="Montant"   prefWidth="110"/>
+            <TableColumn fx:id="colMode"    text="Mode Paiement" prefWidth="130"/>
+            <TableColumn fx:id="colStatut"  text="Statut"    prefWidth="110"/>
+            <TableColumn fx:id="colActions" text="Actions"   prefWidth="200"/>
+        </columns>
+        <placeholder><Label text="Aucune facture trouvée"/></placeholder>
+    </TableView>
+
+</VBox>
